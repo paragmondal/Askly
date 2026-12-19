@@ -1,6 +1,6 @@
 # Askly
 
-Askly is a lightweight, production-ready AI chat assistant built with plain HTML, CSS, vanilla JavaScript, and a Netlify serverless function powered by Google Gemini (`gemini-2.5-flash`).
+Askly is a lightweight, production-ready AI chat assistant built with plain HTML, CSS, vanilla JavaScript, and a Netlify serverless function powered by Google Gemini (`gemini-3.5-flash` / `gemini-3.5-flash-lite`).
 
 ## Features
 
