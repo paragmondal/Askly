@@ -9,7 +9,10 @@ const SYSTEM_INSTRUCTION =
   "You are Askly, a friendly, accurate assistant. Answer clearly and concisely.";
 
 const MAX_HISTORY_MESSAGES = 20;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+const DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const GEMINI_MODELS = process.env.GEMINI_MODEL
+  ? [process.env.GEMINI_MODEL]
+  : DEFAULT_MODELS;
 
 /**
  * Helper to return a consistent JSON response.
@@ -92,23 +95,30 @@ exports.handler = async (event) => {
     return jsonResponse(400, { error: "No valid messages to send to the AI." });
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    GEMINI_MODEL
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
   try {
-    const geminiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: SYSTEM_INSTRUCTION }],
-        },
-        contents,
-      }),
-    });
+    let geminiRes;
+    let data = null;
 
-    const data = await geminiRes.json().catch(() => null);
+    // Try the primary model, and fall back if a model ID returns 404.
+    for (const model of GEMINI_MODELS) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      geminiRes = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: SYSTEM_INSTRUCTION }],
+          },
+          contents,
+        }),
+      });
+
+      data = await geminiRes.json().catch(() => null);
+      if (geminiRes.status !== 404) break;
+    }
 
     if (!geminiRes.ok) {
       // Rate limit from Gemini
@@ -126,8 +136,9 @@ exports.handler = async (event) => {
         });
       }
 
+      const apiMsg = data?.error?.message ? `: ${data.error.message}` : ". Please try again.";
       return jsonResponse(502, {
-        error: `AI service returned an error (HTTP ${geminiRes.status}). Please try again.`,
+        error: `AI service returned an error (HTTP ${geminiRes.status})${apiMsg}`,
       });
     }
 
