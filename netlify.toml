@@ -1,0 +1,10 @@
+[build]
+  # The root folder holds index.html, style.css, and script.js (no build step needed).
+  publish = "."
+  # Where Netlify looks for serverless functions.
+  functions = "netlify/functions"
+
+[dev]
+  # Local dev server settings for `netlify dev`.
+  publish = "."
+  port = 8888

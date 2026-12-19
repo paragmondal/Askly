@@ -1,0 +1,10 @@
+# Local environment variables (never commit real API keys!)
+.env
+.env.local
+
+# Netlify local dev & dependencies
+.netlify/
+node_modules/
+
+# OS files
+.DS_Store

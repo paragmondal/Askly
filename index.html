@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover enables safe-area insets on notched phones; interactive-widget=resizes-content keeps the input bar above the mobile keyboard -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+  />
+  <meta name="description" content="Askly — a fast, friendly AI chat assistant." />
+  <title>Askly — AI Chat Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top header with brand name and "New chat" button -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">Askly</h1>
+      </div>
+      <button
+        type="button"
+        id="new-chat-btn"
+        class="new-chat-btn"
+        aria-label="Start a new chat"
+      >
+        New chat
+      </button>
+    </header>
+
+    <!-- Scrollable chat area -->
+    <main class="chat-area" id="chat-area">
+      <!-- Shown only when there are no messages yet -->
+      <section class="welcome" id="welcome-screen" aria-label="Welcome">
+        <div class="welcome-badge" aria-hidden="true">Askly</div>
+        <h2 class="welcome-heading">How can I help you today?</h2>
+        <p class="welcome-sub">
+          Ask any question below, or try one of these examples:
+        </p>
+        <div class="examples">
+          <button
+            type="button"
+            class="example-btn"
+            data-prompt="Explain how HTTPS keeps data safe in 3 simple bullet points."
+          >
+            Explain how HTTPS keeps data safe in 3 simple bullet points.
+          </button>
+          <button
+            type="button"
+            class="example-btn"
+            data-prompt="Write a short Python function to reverse a string."
+          >
+            Write a short Python function to reverse a string.
+          </button>
+          <button
+            type="button"
+            class="example-btn"
+            data-prompt="Give me 3 quick dinner ideas using eggs and spinach."
+          >
+            Give me 3 quick dinner ideas using eggs and spinach.
+          </button>
+        </div>
+      </section>
+
+      <!-- Message list: aria-live="polite" announces new replies to screen readers -->
+      <div
+        class="messages"
+        id="messages"
+        role="log"
+        aria-live="polite"
+        aria-label="Chat messages"
+      ></div>
+    </main>
+
+    <!-- Bottom input bar -->
+    <footer class="composer-wrap">
+      <form class="composer" id="chat-form" novalidate>
+        <label for="message-input" class="sr-only">Type your message</label>
+        <textarea
+          id="message-input"
+          class="message-input"
+          rows="1"
+          placeholder="Ask anything…"
+          aria-label="Type your message"
+          enterkeyhint="send"
+        ></textarea>
+        <button
+          type="submit"
+          id="send-btn"
+          class="send-btn"
+          aria-label="Send message"
+        >
+          Send
+        </button>
+      </form>
+      <p class="composer-hint">Enter to send · Shift+Enter for a new line</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
