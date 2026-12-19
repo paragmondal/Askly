@@ -10,9 +10,8 @@ const SYSTEM_INSTRUCTION =
 
 const MAX_HISTORY_MESSAGES = 20;
 const DEFAULT_MODELS = [
-  "gemini-3.5-flash",
   "gemini-3.5-flash-lite",
-  "gemini-3-flash",
+  "gemini-3.5-flash",
 ];
 const GEMINI_MODELS = process.env.GEMINI_MODEL
   ? [process.env.GEMINI_MODEL]
