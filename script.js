@@ -440,3 +440,12 @@ exampleBtns.forEach((btn) => {
 // Load saved conversation on page open.
 messages = loadHistory();
 renderAllMessages();
+
+// Register the service worker so Askly can be installed as a mobile PWA.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((err) => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
